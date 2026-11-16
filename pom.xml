@@ -35,6 +35,8 @@
         <elasticsearch-client.version>7.17.28</elasticsearch-client.version>
         <shardingsphere.version>5.5.3</shardingsphere.version>
 
+        <langchain4j.version>1.23.0</langchain4j.version>
+
         <!-- 安全认证与加密相关依赖版本 -->
         <satoken.version>1.46.0</satoken.version>
         <justauth.version>3.0.1</justauth.version>
@@ -161,6 +163,15 @@
                 <groupId>cn.dev33</groupId>
                 <artifactId>sa-token-bom</artifactId>
                 <version>${satoken.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Source: https://mvnrepository.com/artifact/dev.langchain4j/langchain4j-bom -->
+            <dependency>
+                <groupId>dev.langchain4j</groupId>
+                <artifactId>langchain4j-bom</artifactId>
+                <version>${langchain4j.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
