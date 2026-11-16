@@ -1,30 +1,34 @@
 package org.dromara.ai.langchain.common;
 
 import dev.langchain4j.data.message.ChatMessage;
+import dev.langchain4j.data.message.ChatMessageDeserializer;
+import dev.langchain4j.data.message.ChatMessageSerializer;
 import dev.langchain4j.store.memory.chat.ChatMemoryStore;
-import org.springframework.context.annotation.Configuration;
+import org.dromara.common.redis.utils.RedisUtils;
+import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.List;
 
-@Configuration
+@Component
 public class LangchainPersistentChatMemoryStore implements ChatMemoryStore {
+
+    private static final String KEY_PREFIX = "ai:chat:memory:";
+    private static final Duration MEMORY_TTL = Duration.ofDays(7);
+
     @Override
     public List<ChatMessage> getMessages(Object memoryId) {
-        // TODO: 实现通过 memory ID 从持久化存储中获取所有消息。
-        // 可使用 ChatMessageDeserializer.messageFromJson(String)
-        // 和 ChatMessageDeserializer.messagesFromJson(String) 辅助方法从 JSON 反序列化。
-        return null;
+        String snapshot = RedisUtils.getCacheObject(KEY_PREFIX + memoryId);
+        return snapshot == null ? List.of() : ChatMessageDeserializer.messagesFromJson(snapshot);
     }
 
     @Override
     public void updateMessages(Object memoryId, List<ChatMessage> messages) {
-        // TODO: 实现通过 memory ID 更新持久化存储中的所有消息。
-        // 可使用 ChatMessageSerializer.messageToJson(ChatMessage)
-        // 和 ChatMessageSerializer.messagesToJson(List<ChatMessage>) 辅助方法将消息序列化为 JSON。
+        RedisUtils.setCacheObject(KEY_PREFIX + memoryId, ChatMessageSerializer.messagesToJson(messages), MEMORY_TTL);
     }
 
     @Override
     public void deleteMessages(Object memoryId) {
-        // TODO: 实现通过 memory ID 删除持久化存储中的所有消息。
+        RedisUtils.deleteObject(KEY_PREFIX + memoryId);
     }
 }
