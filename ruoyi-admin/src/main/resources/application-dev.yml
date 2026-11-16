@@ -84,6 +84,9 @@ mybatis-plus:
     output: console
     # 忽略高频轮询表的成功 SQL 日志；执行异常仍会输出
     ignore-tables: [flow_event_wait]
+#spring:
+#  config:
+#    import: classpath:langchain-dev.yaml
 
 --- # 数据源配置
 spring:

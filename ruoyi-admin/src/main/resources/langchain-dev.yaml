@@ -1,0 +1,10 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://maas.qianwenaiapi.com/compatible-mode/v1
+      api-key: sk-fdf746a2900b48c38da6c78794d9e692
+      model-name: qwen3.8-2.4t-a95b
+    streaming-chat-model:
+      base-url: https://maas.qianwenaiapi.com/compatible-mode/v1
+      api-key: sk-fdf746a2900b48c38da6c78794d9e692
+      model-name: qwen3.8-2.4t-a95b

@@ -132,6 +132,11 @@
             <artifactId>ruoyi-intelligent-sms</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-ai-langchain</artifactId>
+        </dependency>
+
     </dependencies>
 
 
