@@ -102,9 +102,9 @@ spring:
           driverClassName: com.mysql.cj.jdbc.Driver
           # jdbc 所有参数配置参考 https://lionli.blog.csdn.net/article/details/122018562
           # rewriteBatchedStatements=true 批处理优化 大幅提升批量插入更新删除性能(对数据库有性能损耗 使用批量操作应考虑性能问题)
-          url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://localhost:3306/db_master?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
           username: root
-          password: root
+          password: admin123
 #        # 从库数据源
 #        slave:
 #          lazy: true
@@ -157,7 +157,7 @@ spring.data:
     # 数据库索引
     database: 0
     # redis 密码必须配置
-    password: ruoyi123
+    password: admin123
     # 连接超时时间
     timeout: 10s
     # 是否开启ssl
@@ -323,3 +323,12 @@ justauth:
       client-id: 10**********6
       client-secret: 1f7d08**********5b7**********29e
       redirect-uri: ${justauth.address}/social-callback?source=gitea
+wx:
+  ma:
+    apps:
+      techPay:
+        app-id: wx25ea01540b939b63
+        app-secret: b50ec8ed090b0d1aa4065167124871c1
+        token: token8ed090b0d1aa
+        aes-key: uPbSqFUnk9FKSPydmHqylgwOj8UC7efHqn8fgDi1hE8
+        msg-data-format: JSON # XML/JSON
