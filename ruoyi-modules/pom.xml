@@ -16,6 +16,8 @@
     </description>
 
     <modules>
+        <module>ruoyi-module-bom</module>
+        <module>ruoyi-intelligent-sms</module>
         <module>ruoyi-demo</module>
         <module>ruoyi-gen</module>
         <module>ruoyi-job</module>

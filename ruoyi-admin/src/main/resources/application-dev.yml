@@ -63,7 +63,7 @@ snail-ai:
   # ==================== OpenAPI Client 配置 ====================
   open-api:
     # 启用 OpenAPI Client
-    enabled: true
+    enabled: false
     # Server HTTP 端口
     web-port: 8900
     # 是否使用 HTTPS
@@ -96,6 +96,10 @@ spring:
       # 严格模式 匹配不到数据源则报错
       strict: true
       datasource:
+        # 分库分表数据源
+        sharding:
+          driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+          url: jdbc:shardingsphere:classpath:sharding-dev.yaml
         # 主库数据源
         master:
           type: ${spring.datasource.type}
