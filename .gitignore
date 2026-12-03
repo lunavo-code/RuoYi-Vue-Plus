@@ -45,6 +45,8 @@ nbdist/
 *.xml.versionsBackup
 *.swp
 
+.DS_Store
+
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml

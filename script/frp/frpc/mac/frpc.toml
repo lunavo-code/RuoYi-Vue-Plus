@@ -1,0 +1,15 @@
+serverAddr = "tech-innovate.cn"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "youyou2017"
+
+log.level = "info"
+log.maxDays = 3
+
+[[proxies]]
+name = "mac-8080"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8080
+remotePort = 18081
