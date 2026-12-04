@@ -5,10 +5,10 @@ import cn.binarywang.wx.miniapp.bean.WxMaMessage;
 import cn.binarywang.wx.miniapp.constant.WxMaConstants;
 import cn.binarywang.wx.miniapp.util.WxMaConfigHolder;
 import cn.dev33.satoken.annotation.SaIgnore;
-import com.binarywang.spring.starter.wxjava.miniapp.service.WxMaMultiServices;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.miniapp.weixin.util.WxJavaUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -19,7 +19,6 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class WeixinPortalMsgController {
-    private final WxMaMultiServices multiServices;
 
     @GetMapping(produces = "text/plain;charset=utf-8")
     public String authGet(@PathVariable String appid,
@@ -32,7 +31,7 @@ public class WeixinPortalMsgController {
         if (StringUtils.isAnyBlank(signature, timestamp, nonce, echostr)) {
             throw new IllegalArgumentException("请求参数非法，请核实!");
         }
-        WxMaService wxMaService = getService(appid);
+        WxMaService wxMaService = WxJavaUtils.getWxMaService(appid);
         boolean checked = wxMaService.checkSignature(timestamp, nonce, signature);
         WxMaConfigHolder.remove(); // 清理ThreadLocal
         return checked ? echostr : "error";
@@ -49,7 +48,7 @@ public class WeixinPortalMsgController {
     ) {
         log.info("接收微信请求：[msg_signature=[{}], encrypt_type=[{}], signature=[{}], timestamp=[{}], nonce=[{}], requestBody=[{}]", msgSignature, encryptType, signature, timestamp, nonce, requestBody);
 
-        WxMaService wxMaService = getService(appid);
+        WxMaService wxMaService = WxJavaUtils.getWxMaService(appid);
         final boolean isJson = Objects.equals(wxMaService.getWxMaConfig().getMsgDataFormat(), WxMaConstants.MsgDataFormat.JSON);
 
         WxMaMessage inMessage = null;
@@ -66,11 +65,4 @@ public class WeixinPortalMsgController {
         log.error(inMessage.toString());
         return "success";
     }
-
-    private WxMaService getService(String appid) {
-        WxMaService wxMaService = multiServices.getWxMaService(appid);
-        if (wxMaService == null) throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appid));
-        return wxMaService;
-    }
-
 }
