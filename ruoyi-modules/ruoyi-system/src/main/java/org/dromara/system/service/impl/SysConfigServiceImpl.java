@@ -91,6 +91,11 @@ public class SysConfigServiceImpl implements ISysConfigService, ConfigService {
         return Convert.toBool(this.getConfigValue("sys.account.registerUser"));
     }
 
+    @Override
+    public String selectInitPassword() {
+        return this.getConfigValue("sys.user.initPassword");
+    }
+
     /**
      * 查询参数配置列表
      *

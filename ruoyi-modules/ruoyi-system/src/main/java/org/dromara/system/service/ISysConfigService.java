@@ -48,6 +48,13 @@ public interface ISysConfigService {
     boolean selectRegisterEnabled();
 
     /**
+     * 获取新建用户初始化密码
+     *
+     * @return 初始化密码
+     */
+    String selectInitPassword();
+
+    /**
      * 查询参数配置列表
      *
      * @param config 参数配置信息

@@ -17,13 +17,17 @@ import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.satoken.utils.LoginHelper;
+import org.dromara.common.social.config.properties.SocialLoginConfigProperties;
+import org.dromara.common.social.config.properties.SocialProperties;
 import org.dromara.system.api.model.XcxLoginBody;
 import org.dromara.system.api.model.XcxLoginUser;
 import org.dromara.system.domain.vo.SysClientVo;
 import org.dromara.system.domain.vo.SysUserVo;
+import org.dromara.system.service.ISysConfigService;
 import org.dromara.web.domain.vo.LoginVo;
 import org.dromara.web.service.IAuthStrategy;
 import org.dromara.web.service.SysLoginService;
+import org.dromara.web.service.SysRegisterService;
 import org.springframework.stereotype.Service;
 
 /**
@@ -36,6 +40,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class XcxAuthStrategy implements IAuthStrategy {
 
+    private final SocialProperties socialProperties;
+    private final ISysConfigService configService;
+    private final SysRegisterService registerService;
     private final SysLoginService loginService;
 
     /**
@@ -53,10 +60,11 @@ public class XcxAuthStrategy implements IAuthStrategy {
         String xcxCode = loginBody.getXcxCode();
         // 多个小程序识别使用
         String appid = loginBody.getAppid();
-
+        SocialLoginConfigProperties properties = socialProperties.getType().get(appid);
         // 校验 appid + appsrcret + xcxCode 调用登录凭证校验接口 获取 session_key 与 openid
         AuthRequest authRequest = new AuthWechatMiniProgramRequest(AuthConfig.builder()
-            .clientId(appid).clientSecret("自行填写密钥 可根据不同appid填入不同密钥")
+//            .clientId(appid).clientSecret("自行填写密钥 可根据不同appid填入不同密钥")
+            .clientId(properties.getClientId()).clientSecret(properties.getClientSecret())
             .ignoreCheckRedirectUri(true).ignoreCheckState(true).build());
         AuthCallback authCallback = new AuthCallback();
         authCallback.setCode(xcxCode);
@@ -106,7 +114,7 @@ public class XcxAuthStrategy implements IAuthStrategy {
         SysUserVo user = new SysUserVo();
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", openid);
-            // todo 用户不存在 业务逻辑自行实现
+            user.setCanRegister(configService.selectRegisterEnabled());
         } else if (SystemConstants.DISABLE.equals(user.getStatus())) {
             log.info("登录用户：{} 已被停用.", openid);
             // todo 用户已被停用 业务逻辑自行实现

@@ -1,6 +1,7 @@
 package org.dromara.system.controller.system;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.PageResult;
@@ -70,6 +71,12 @@ public class SysConfigController extends BaseController {
     @GetMapping(value = "/{configId}")
     public R<SysConfigVo> getInfo(@PathVariable Long configId) {
         return R.ok(configService.selectConfigById(configId));
+    }
+
+    @SaIgnore
+    @GetMapping(value = "/configKey/registerEnabled")
+    public R<Boolean> registerEnabled() {
+        return R.data(configService.selectRegisterEnabled());
     }
 
     /**

@@ -144,4 +144,9 @@ public class SysUserVo implements Serializable {
      */
     private Long roleId;
 
+    /**
+     * 可注册标志
+     */
+    private Boolean canRegister;
+
 }

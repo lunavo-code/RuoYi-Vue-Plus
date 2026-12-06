@@ -253,6 +253,9 @@ justauth:
   # 前端外网访问地址
   address: http://localhost:80
   type:
+    techPay:
+      client-id: wx25ea01540b939b63
+      client-secret: b50ec8ed090b0d1aa4065167124871c1
     maxkey:
       # maxkey 服务器地址
       # 注意 如下均配置均不需要修改 maxkey 已经内置好了数据
