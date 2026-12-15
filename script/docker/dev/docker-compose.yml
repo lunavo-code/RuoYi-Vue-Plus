@@ -100,3 +100,17 @@ services:
       MINIO_COMPRESS_MIME_TYPES: ""
     command: server --address ':9000' --console-address ':9001' /data  # 指定容器中的目录 /data
     privileged: true
+
+  emqx:
+    image: emqx/emqx-enterprise:6.3.3
+    container_name: emqx
+    environment:
+      EMQX_NODE_NAME: emqx@127.0.0.1
+      EMQX_DASHBOARD__DEFAULT_USERNAME: admin
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: "admin123"
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "8084:8084"
+      - "8883:8883"
+      - "18083:18083"

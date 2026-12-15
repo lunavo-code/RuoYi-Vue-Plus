@@ -201,9 +201,9 @@ mail:
   # 是否需要用户名密码验证
   auth: true
   # 发送方，遵循RFC-822标准
-  from: xxx@163.com
+  from: yuepmail@163.com
   # 用户名（注意：如果使用foxmail邮箱，此处user为qq号）
-  user: xxx@163.com
+  user: yuepmail@163.com
   # 密码（注意，某些邮箱需要为SMTP服务单独设置密码，详情查看相关帮助）
   pass: xxxxxxxxxx
   # 使用 STARTTLS安全连接，STARTTLS是对纯文本通信协议的扩展。
@@ -251,11 +251,13 @@ sms:
 --- # 三方授权
 justauth:
   # 前端外网访问地址
-  address: http://localhost:80
+  address: https://zain.tech-innovate.cn
   type:
-    techPay:
+#    techPay:
+    wechat_mp:
       client-id: wx25ea01540b939b63
       client-secret: b50ec8ed090b0d1aa4065167124871c1
+      redirect-uri: ${justauth.address}/social-callback?source=wechat_mp
     maxkey:
       # maxkey 服务器地址
       # 注意 如下均配置均不需要修改 maxkey 已经内置好了数据
@@ -313,10 +315,10 @@ justauth:
       client-id: 10**********6
       client-secret: 1f7d08**********5b7**********29e
       redirect-uri: ${justauth.address}/social-callback?source=wechat_open
-    wechat_mp:
-      client-id: 10**********6
-      client-secret: 1f7d08**********5b7**********29e
-      redirect-uri: ${justauth.address}/social-callback?source=wechat_mp
+#    wechat_mp:
+#      client-id: 10**********6
+#      client-secret: 1f7d08**********5b7**********29e
+#      redirect-uri: ${justauth.address}/social-callback?source=wechat_mp
     wechat_enterprise:
       client-id: 10**********6
       client-secret: 1f7d08**********5b7**********29e
